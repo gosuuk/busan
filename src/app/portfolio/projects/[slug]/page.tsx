@@ -1,3 +1,4 @@
+import adminScreens from "../../content/admin-screens.json";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -33,6 +34,7 @@ export default async function Case({ params, searchParams }: Props) {
   const toc = [
     { id: "context", title: "문제와 업무 흐름" },
     ...p.sections.map((x, i) => ({ id: "decision-" + (i + 1), title: x.title })),
+    ...(slug === "wellness-admin" ? [{ id: "screens", title: "실제 어드민 화면 6종" }] : []),
     ...(galleries[slug] ? [{ id: "screens", title: "실제 화면·현장" }] : []),
     { id: "result", title: "운영 결과" },
   ];
@@ -48,11 +50,27 @@ export default async function Case({ params, searchParams }: Props) {
     {slug === wellnessHub && <nav className={s.modules} aria-label="웰니스다이브 시스템별 상세 문서">
       {wellnessModules.map(m => <Link key={m.slug} href={pathFor(m.slug)}><strong>{m.label}</strong><small>{m.detail} ↗</small></Link>)}
     </nav>}
+    {slug === wellnessHub && <Link className={s.hubLink} href={pathFor("wellness-admin") + "#screens"}>통합 어드민 실제 화면 6종 보기 →</Link>}
     {wellnessModules.some(m => m.slug === slug) && <Link className={s.hubLink} href={pathFor(wellnessHub)}>← 웰니스다이브 플랫폼 개요</Link>}
     <nav className={s.toc} aria-label="이 문서의 목차"><strong>이 문서의 목차</strong>{toc.map(x => <a key={x.id} href={"#" + x.id}>{x.title}</a>)}</nav>
     <section id="context" className={s.chapter}><h2>문제와 업무 흐름</h2><p>{p.brief}</p>
       <ol className={s.flow}>{p.flow.map(f => <li key={f}>{f}</li>)}</ol></section>
     {p.sections.map((sec, i) => <section className={s.chapter} key={sec.title} id={"decision-" + (i + 1)}><h2>{sec.title}</h2><p>{sec.body}</p></section>)}
+    {slug === "wellness-admin" && <section className={s.chapter} id="screens">
+      <h2>실제 어드민 화면</h2>
+      <nav className={s.screenIndex} aria-label="어드민 화면 바로가기">{adminScreens.map(screen =>
+        <a key={screen.file} href={"#screen-" + screen.file}>{screen.title}</a>)}</nav>
+      {adminScreens.map(screen => {
+        const src = media + "admin/" + screen.file + ".webp";
+        return <figure key={screen.file} id={"screen-" + screen.file} className={s.screenFigure}>
+          <figcaption><small>{screen.group}</small><h3>{screen.title}</h3><p>{screen.body}</p></figcaption>
+          <a href={src} target="_blank" rel="noreferrer" aria-label={screen.title + " 크게 보기 (새 창)"}>
+            <Image src={src} alt={screen.alt} width={screen.width} height={screen.height} sizes="(max-width: 760px) 90vw, 760px" />
+            <span>화면 크게 보기 ↗</span>
+          </a>
+        </figure>;
+      })}
+    </section>}
     {galleries[slug] && <section className={s.chapter} id="screens"><h2>실제 화면·현장</h2><div className={s.shots}>{galleries[slug].map(([file, label, width, height]) =>
       <figure key={file}><a href={media + file + ".webp"} target="_blank" rel="noreferrer" aria-label={label + " 원본 새 창에서 보기"}><Image src={media + file + ".webp"} alt={label} width={width} height={height}/></a><figcaption>{label} ↗</figcaption></figure>)}</div></section>}
     <section className={s.outcome} id="result"><h2>운영 결과</h2><p>{p.result}</p><small>{p.evidence}</small></section>
