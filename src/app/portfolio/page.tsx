@@ -25,8 +25,8 @@ export default async function Portfolio({ searchParams }: { searchParams: Promis
       <Link className={s.fieldReport} href={pathFor("wellness-festa") + "#result"}>
         <Image src={media + "incheon-wavehall.webp"} alt="인천 상상플랫폼에서 열린 웰니스 페스타 클래스 현장" width={463} height={309} sizes="(max-width: 600px) 90vw, 510px" priority />
         <div className={s.fieldNumbers}>
-          <strong>인천 웰니스 페스타</strong><span>1,404<small>명</small></span>
-          <p>클래스 실참여 인원</p><small>사전예약 참석 1,264명 · 현장 참여 140명</small>
+          <strong>인천 웰니스 페스타</strong><span>10,760<small>명</small></span>
+          <p>4권역 전체 관람·참여</p><small>클래스 실참여 1,404명 · 예약·QR 이용 편의 96.9%</small>
         </div>
       </Link>
       <Link className={s.erpResult} href={pathFor("humanbalance-erp") + "#result"}>
