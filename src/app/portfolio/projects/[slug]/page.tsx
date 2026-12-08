@@ -43,7 +43,8 @@ export default async function Case({ params, searchParams }: Props) {
   const galleryTitle = slug === "mask-hero" ? "AWS 아키텍처 구성도" :
     slug === "sober-marathon" ? "시제품 배선도" : "실제 화면·현장";
   const figureTitle = slug === "mask-hero" ? "AWS 아키텍처 원본" :
-    slug === "wellness-dive" || slug === "wellness-festa" ? "웰니스다이브 아키텍처" : "제품·운영 화면";
+    slug === "wellness-dive" || slug === "wellness-festa" ? "웰니스다이브 아키텍처" :
+    slug === "sober-marathon" ? "앱·관리자 화면과 센서 시험" : "제품·운영 화면";
   const figureJump = slug === "wellness-admin" ? {id: "screens", title: "어드민 화면 6종"} :
     figures ? {id: "evidence", title: figureTitle} :
     galleries[slug] ? {id: "screens", title: galleryTitle} : undefined;
