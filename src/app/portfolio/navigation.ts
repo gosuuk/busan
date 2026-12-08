@@ -14,6 +14,7 @@ export const chapters = [
 ];
 
 export const icons: Record<string, string> = {
+  "wellness-dive": "🌿", "wellness-admin": "🗃️",
   "wellness-festa": "🎟️", "humanbalance-erp": "🗂️", "balance-fitter": "🏋️",
   "proposal-automation": "📝", "k-lingo": "💬", "mask-hero": "🎮",
   "kmd-delivered": "🛍️", "sober-marathon": "🧭", "ontact-korea": "📦",

@@ -4,7 +4,16 @@ import platforms from "./content/platforms.json";
 import more from "./content/more.json";
 export { default as profile } from "./content/profile.json";
 
-export const projects = [...field, ...platforms, ...more];
+import wellness from "./content/wellness.json";
+
+export const projects = [wellness[0], ...field, ...platforms, ...more, wellness[1]];
+export const wellnessHub = "wellness-dive";
+export const wellnessModules = [
+  { slug: "wellness-festa", label: "티켓 예약", detail: "인천 웰니스 페스타 적용 사례" },
+  { slug: "think-move", label: "북클럽", detail: "시즌 참가권과 회차별 출석" },
+  { slug: "wellness-shop", label: "쇼핑몰", detail: "상품 결제와 옵션 재고" },
+  { slug: "wellness-admin", label: "통합 어드민", detail: "예약·출석·주문 운영" },
+];
 export type Project = typeof projects[number];
 export const base = "/portfolio";
 export const live = "https://busan-flax.vercel.app" + base;

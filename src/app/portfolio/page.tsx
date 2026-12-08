@@ -7,7 +7,7 @@ import s from "./portfolio.module.css";
 export const metadata = meta("박성욱의 작업 노트 | 풀스택 개발자 이력서", profile.intro, live);
 
 const selected = [
-  { slug: "wellness-festa", title: "인천 웰니스 페스타", caption: "예약·대기·QR 체크인", image: "incheon-wavehall", style: "event" },
+  { slug: "wellness-dive", title: "웰니스다이브 플랫폼", caption: "티켓 예약 · 북클럽 · 쇼핑몰 · 통합 어드민", image: "incheon-wavehall", style: "event" },
   { slug: "balance-fitter", title: "밸런스피터", caption: "운동 추천·수업 재생", image: "balance-recommendation", style: "fitness" },
   { slug: "k-lingo", title: "K-Lingo", caption: "AI 음성·발음 평가", image: "klingo-roleplay", style: "speech" },
 ];

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { base, live, media, meta, pathFor, projects } from "../../data";
+import { base, live, media, meta, pathFor, projects, wellnessHub, wellnessModules } from "../../data";
 import { categories, fieldQuery, icons } from "../../navigation";
 import s from "../../portfolio.module.css";
 
@@ -45,6 +45,10 @@ export default async function Case({ params, searchParams }: Props) {
       {p.links.length > 0 && <div><dt>관련 링크</dt><dd>{p.links.map(l => <a key={l.url} href={l.url} target="_blank" rel="noreferrer">{l.label} ↗</a>)}</dd></div>}
     </dl>
     <p className={s.summary}>{p.summary}</p>
+    {slug === wellnessHub && <nav className={s.modules} aria-label="웰니스다이브 시스템별 상세 문서">
+      {wellnessModules.map(m => <Link key={m.slug} href={pathFor(m.slug)}><strong>{m.label}</strong><small>{m.detail} ↗</small></Link>)}
+    </nav>}
+    {wellnessModules.some(m => m.slug === slug) && <Link className={s.hubLink} href={pathFor(wellnessHub)}>← 웰니스다이브 플랫폼 개요</Link>}
     <nav className={s.toc} aria-label="이 문서의 목차"><strong>이 문서의 목차</strong>{toc.map(x => <a key={x.id} href={"#" + x.id}>{x.title}</a>)}</nav>
     <section id="context" className={s.chapter}><h2>문제와 업무 흐름</h2><p>{p.brief}</p>
       <ol className={s.flow}>{p.flow.map(f => <li key={f}>{f}</li>)}</ol></section>
