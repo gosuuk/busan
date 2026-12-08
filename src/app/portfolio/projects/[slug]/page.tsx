@@ -128,9 +128,9 @@ export default async function Case({ params, searchParams }: Props) {
         const src = media + "admin/" + screen.file + ".webp";
         return <figure key={screen.file} id={"screen-" + screen.file} className={s.screenFigure}>
           <figcaption><small>{screen.group}</small><h3>{screen.title}</h3><p>{screen.body}</p></figcaption>
-          <a href={src} target="_blank" rel="noreferrer" aria-label={screen.title + " 크게 보기 (새 창)"}>
+          <a href={src} target="_blank" rel="noreferrer" aria-label={"화면 크게 보기 · " + screen.title + " (새 창)"}>
             <Image src={src} alt={screen.alt} width={screen.width} height={screen.height} sizes="(max-width: 760px) 90vw, 760px" />
-            <span>화면 크게 보기 ↗</span>
+            <span>화면 크게 보기 <i aria-hidden="true">↗</i></span>
           </a>
         </figure>;
       })}
