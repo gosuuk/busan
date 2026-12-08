@@ -19,6 +19,7 @@ export const base = "/portfolio";
 export const live = "https://busan-flax.vercel.app" + base;
 export const media = base + "/media/";
 export const pdf = base + "/seonguk-resume.pdf";
+export const resume = base + "/seonguk-cv.pdf";
 export const pathFor = (slug: string) => base + "/projects/" + slug;
 
 export function meta(title: string, description: string, url: string): Metadata {

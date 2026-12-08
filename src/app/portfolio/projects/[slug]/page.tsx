@@ -1,4 +1,5 @@
 import adminScreens from "../../content/admin-screens.json";
+import hiring from "../../content/hiring.json";
 import outcomeData from "../../content/project-outcomes.json";
 import figureData from "../../content/project-figures.json";
 import Image from "next/image";
@@ -14,9 +15,10 @@ export function generateStaticParams() { return projects.map(({ slug }) => ({ sl
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const p = projects.find(p => p.slug === slug);
-  return p ? meta(p.title + " | 박성욱의 작업 노트", p.summary, live + "/projects/" + slug) : {};
+  return p ? meta(p.title + " | 박성욱 포트폴리오", p.summary, live + "/projects/" + slug) : {};
 }
 
+const technical: Partial<Record<string, { question: string; choice: string; checks: string }>> = hiring.technical;
 const outcomes: Partial<Record<string, { metrics: {value: string; label: string}[]; decision: string }>> = outcomeData;
 const projectFigures: Partial<Record<string, {file: string; title: string; body: string; width: number; height: number; source: string | null}[]>> = figureData;
 
@@ -40,6 +42,7 @@ export default async function Case({ params, searchParams }: Props) {
   const back = base + fieldQuery(category?.id === field ? field : undefined) + "#project-" + slug;
   const outcome = outcomes[slug];
   const figures = projectFigures[slug];
+  const review = technical[slug];
   const galleryTitle = slug === "mask-hero" ? "AWS 아키텍처 구성도" :
     slug === "sober-marathon" ? "시제품 배선도" : "실제 화면·현장";
   const figureTitle = slug === "mask-hero" ? "AWS 아키텍처 원본" :
@@ -50,6 +53,7 @@ export default async function Case({ params, searchParams }: Props) {
     galleries[slug] ? {id: "screens", title: galleryTitle} : undefined;
   const toc = [
     ...(outcome ? [{ id: "impact", title: "성과와 설계 판단" }] : []),
+    ...(review ? [{ id: "technical", title: "기술 선택과 검증" }] : []),
     ...(figures ? [{ id: "evidence", title: figureTitle }] : []),
     { id: "context", title: "문제와 업무 흐름" },
     ...p.sections.map((x, i) => ({ id: "decision-" + (i + 1), title: x.title })),
@@ -59,15 +63,21 @@ export default async function Case({ params, searchParams }: Props) {
   ];
   return <main id="content" className={s.detail}>
     <Link href={back} className={s.back}>← 프로젝트 목록</Link>
-    <header className={s.caseTitle}><h1>{p.title}</h1><p>{p.subtitle}</p>
-      {figureJump && <a className={s.figureJump} href={"#" + figureJump.id}>{figureJump.title} 보기 ↓</a>}
+    <header className={s.caseTitle}>
+      <p className={s.caseMeta}>{p.category} <span>·</span> {p.org} <span>·</span> {p.period}</p>
+      <h1>{p.title}</h1><p>{p.subtitle}</p>
+      <p className={s.caseIntro}>{p.summary}</p>
+      <dl className={s.caseOwnership}>
+        <div><dt>담당 범위</dt><dd>{p.role}</dd></div>
+        <div><dt>사용 기술</dt><dd>{p.stack.join(" · ")}</dd></div>
+      </dl>
+      <nav className={s.caseActions} aria-label="사례 빠른 이동">
+        {outcome && <a href="#impact">성과 보기</a>}
+        {review && <a href="#technical">기술 선택과 검증</a>}
+        {figureJump && <a href={"#" + figureJump.id}>{figureJump.title}</a>}
+        {p.links.map(l => <a key={l.url} href={l.url} target="_blank" rel="noreferrer">{l.label} ↗</a>)}
+      </nav>
     </header>
-    <dl className={s.props}>
-      {[["분야", p.category], ["기간", p.period], ["소속·협업", p.org], ["담당 역할", p.role], ["기술", p.stack.join(" · ")]].map(([name, value]) =>
-        <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
-      {p.links.length > 0 && <div><dt>관련 링크</dt><dd>{p.links.map(l => <a key={l.url} href={l.url} target="_blank" rel="noreferrer">{l.label} ↗</a>)}</dd></div>}
-    </dl>
-    <p className={s.summary}>{p.summary}</p>
     {outcome && <section id="impact" className={s.impact}>
       <h2>성과와 설계 판단</h2>
       <ul className={s.impactMetrics}>{outcome.metrics.map(metric =>
@@ -79,7 +89,17 @@ export default async function Case({ params, searchParams }: Props) {
     </nav>}
     {slug === wellnessHub && <Link className={s.hubLink} href={pathFor("wellness-admin") + "#screens"}>통합 어드민 실제 화면 6종 보기 →</Link>}
     {wellnessModules.some(m => m.slug === slug) && <Link className={s.hubLink} href={pathFor(wellnessHub)}>← 웰니스다이브 플랫폼 개요</Link>}
-    <nav className={s.toc} aria-label="이 문서의 목차"><strong>이 문서의 목차</strong>{toc.map(x => <a key={x.id} href={"#" + x.id}>{x.title}</a>)}</nav>
+    <details className={s.toc}><summary>이 문서의 목차</summary>
+      <nav aria-label="이 문서의 목차">{toc.map(x => <a key={x.id} href={"#" + x.id}>{x.title}</a>)}</nav>
+    </details>
+    {review && <section id="technical" className={s.technical}>
+      <h2>기술 선택과 검증</h2>
+      <p className={s.designQuestion}>{review.question}</p>
+      <dl>
+        <div><dt>설계 선택</dt><dd>{review.choice}</dd></div>
+        <div><dt>확인한 범위</dt><dd>{review.checks}</dd></div>
+      </dl>
+    </section>}
     {figures && <section className={s.chapter} id="evidence">
       <h2>{figureTitle}</h2>
       <div className={s.evidenceGrid} data-single={figures.length === 1}>

@@ -26,7 +26,7 @@ export default function Workspace({ pages, children }: { pages: Page[]; children
   useEffect(() => { if (menu.current) menu.current.open = false; }, [pathname]);
   return <div className={s.site} id="top">
     <a className={s.skip} href="#content">본문 바로가기</a>
-    <aside className={s.rail}><Link href={root} className={s.identity}><b>박</b><span>박성욱의 작업 노트<small>개발 포트폴리오</small></span></Link>
+    <aside className={s.rail}><Link href={root} className={s.identity}><b aria-hidden="true">박</b><span>박성욱<small>풀스택 개발자</small></span></Link>
       <Contents pages={pages} slug={current?.slug}/>
     </aside>
     <div className={s.paper}>
@@ -37,8 +37,8 @@ export default function Workspace({ pages, children }: { pages: Page[]; children
             <Contents pages={pages} slug={current?.slug}/>
           </div>
         </details>
-        <nav className={s.crumb} aria-label="현재 위치"><Link href={root}>작업 노트</Link><span>/</span>{current ? <><a href={root + "#projects"}>프로젝트</a><span>/</span><b>{current.title}</b></> : <b>박성욱의 이력서</b>}</nav>
-        <a className={s.pdf} href={root + "/seonguk-resume.pdf"} download="박성욱_이력서.pdf">↓ PDF 받기</a>
+        <nav className={s.crumb} aria-label="현재 위치"><Link href={root}>포트폴리오</Link><span>/</span>{current ? <><a href={root + "#projects"}>프로젝트</a><span>/</span><b>{current.title}</b></> : <b>박성욱의 이력서</b>}</nav>
+        <a className={s.pdf} href={root + "/seonguk-cv.pdf"} download="박성욱_이력서.pdf">↓ 이력서 PDF</a>
       </header>
       {children}
       <footer className={s.footer}>박성욱 · 개발 포트폴리오<a href="#top">맨 위로 ↑</a></footer>
