@@ -1,0 +1,74 @@
+{
+  "name": "박성욱",
+  "role": "풀스택 개발자",
+  "intro": "트레이너의 종이 수업 일지를 월 급여 정산에 연결하고, 무료 행사에서 취소된 한 자리를 다음 대기자의 티켓으로 돌려주는 시스템을 만들었습니다.",
+  "approach": "기능을 설계할 때 실제로 일하는 사람 곁에서 먼저 봅니다. GX·필라테스·요가 수업에서는 강사와 앱을 테스트했고, 인천 웰니스 페스타에서는 제가 만든 QR 체크인으로 현장 운영을 지원했습니다.",
+  "experience": [
+    {
+      "org": "휴먼밸런스",
+      "role": "R&D센터 연구원",
+      "period": "2026.01 – 현재",
+      "detail": "사내 유일 개발자로 직원 PWA와 PT 정산, 공공사업 제안서 자동화를 구축했습니다. 웰니스다이브 서비스와 밸런스피터 웹·앱을 기획·개발하고 현장 QA와 배포를 맡습니다."
+    },
+    {
+      "org": "에버스톤",
+      "role": "솔루션 개발팀 대리",
+      "period": "2023.12 – 2025.12",
+      "detail": "NestJS API·React 관리자 웹과 React Native 앱을 개발하고 스토어 배포를 운영했습니다. Shopify 주문 연동, AI 발음 평가, 게임 운영 콘솔과 AWS 인프라를 구축했습니다."
+    },
+    {
+      "org": "제주특별자치도청",
+      "role": "빅데이터팀 인턴",
+      "period": "2022.09 – 2023.02",
+      "detail": "Python 기반 농산물 가격 예측 시스템을 개발하고 공공데이터로 CCTV와 전기차 충전소 입지를 분석했습니다."
+    },
+    {
+      "org": "한국표준과학연구원",
+      "role": "재료분석팀 계약직",
+      "period": "2021.05 – 2021.11",
+      "detail": "재료분석팀에서 연구 데이터 구축·처리 업무를 수행했습니다."
+    },
+    {
+      "org": "한국과학기술정보연구원",
+      "role": "큐레이션팀 계약직",
+      "period": "2020.09 – 2021.02",
+      "detail": "큐레이션팀에서 데이터 구축·처리 업무를 담당했습니다."
+    }
+  ],
+  "skills": [
+    {
+      "title": "서버·데이터",
+      "text": "TypeScript, Node.js, NestJS, Java, Spring Boot, REST·GraphQL, Prisma·TypeORM, PostgreSQL, MySQL, Redis"
+    },
+    {
+      "title": "웹·모바일",
+      "text": "React, Next.js, React Native, Expo OTA, TanStack Query, FSD, Android·iOS 스토어 배포"
+    },
+    {
+      "title": "클라우드·운영",
+      "text": "AWS EC2·ALB·ASG·RDS·S3·CloudFront·CloudWatch, Docker, Nginx, Naver Cloud, GitHub Actions"
+    },
+    {
+      "title": "AI·외부 연동",
+      "text": "Python, Whisper, FFmpeg, Azure Speech, ElevenLabs, Claude·GPT, Shopify API, 카카오 알림톡, 공공데이터 OpenAPI"
+    }
+  ],
+  "education": [
+    {
+      "title": "패스트캠퍼스",
+      "period": "2023.03 – 2023.10",
+      "text": "자바·스프링 백엔드 개발자 과정 · 실무형 프로젝트와 팀 협업 실습"
+    },
+    {
+      "title": "행정안전부 · 한국지능정보사회진흥원",
+      "period": "2022.05 – 2022.08",
+      "text": "데이터 분석 청년인재 양성사업 · 통계·기계학습 실습 후 제주도청 실무 참여"
+    },
+    {
+      "title": "동명대학교",
+      "period": "2014.03 – 2021.08",
+      "text": "냉동공조공학과 공학사"
+    }
+  ],
+  "qualifications": "ATC(AutoCAD 기술자격) 2급 · 2018.04 / 1종 보통 운전면허 · 2015.01"
+}
