@@ -5,17 +5,18 @@ import styles from "./portfolio.module.css";
 const title = "박성욱 | 풀스택 개발자 포트폴리오";
 const description =
   "박성욱입니다. NestJS, React, React Native로 사내 정산, 행사 예약, 수업 운영에 필요한 웹·앱을 개발합니다.";
+const portfolioUrl = "https://busan-flax.vercel.app/portfolio";
 const resumePath = "/portfolio/seonguk-resume.pdf";
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
   authors: [{ name: "박성욱" }],
-  alternates: { canonical: "/portfolio" },
+  alternates: { canonical: portfolioUrl },
   openGraph: {
     title,
     description,
-    url: "/portfolio",
+    url: portfolioUrl,
     siteName: "박성욱 포트폴리오",
     type: "website",
     locale: "ko_KR",
@@ -54,7 +55,7 @@ const stack = [
 
 export default function PortfolioPage() {
   return (
-    <div className={styles.portfolio}>
+    <div className={styles.portfolio} id="top">
       <a href="#portfolio-main" className={styles.skipLink}>
         본문 바로가기
       </a>
@@ -75,7 +76,7 @@ export default function PortfolioPage() {
       </header>
 
       <main id="portfolio-main">
-        <section className={styles.hero} id="top" aria-labelledby="portfolio-title">
+        <section className={styles.hero} aria-labelledby="portfolio-title">
           <div className={styles.frame}>
             <div className={styles.heroGrid}>
               <div className={styles.heroIntro}>
