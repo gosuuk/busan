@@ -16,6 +16,8 @@ export async function generateMetadata({ params }: Props) {
 }
 
 const galleries: Record<string, [string, string, number, number][]> = {
+  "sober-marathon": [["sober-board", "단주마라톤 연구용 측정기의 센서·BLE·전원 배선도", 1977, 1722]],
+  "mask-hero": [["mask-topology", "Mask Hero AWS의 게임 요청·배포·데이터·에셋·운영 경로", 1480, 860]],
   "wellness-festa": [["incheon-booking-site", "2026 행사 예약 웹 화면", 1190, 625], ["incheon-ganghwa", "강화 권역 야외 클래스", 463, 309]],
   "balance-fitter": [["balance-recommendation", "스쿼트 선택 후 다음 동작 추천", 654, 1600]],
   "k-lingo": [["klingo-roleplay", "롤플레이 학습 화면", 737, 1600], ["klingo-listening", "듣기 학습 화면", 737, 1600]],
@@ -31,11 +33,12 @@ export default async function Case({ params, searchParams }: Props) {
   const next = projects[index + 1];
   const category = categories.find(c => c.label === p.category);
   const back = base + fieldQuery(category?.id === field ? field : undefined) + "#project-" + slug;
+  const galleryTitle = slug === "mask-hero" ? "AWS 아키텍처 구성도" : slug === "sober-marathon" ? "시제품 배선도" : "실제 화면·현장";
   const toc = [
     { id: "context", title: "문제와 업무 흐름" },
     ...p.sections.map((x, i) => ({ id: "decision-" + (i + 1), title: x.title })),
     ...(slug === "wellness-admin" ? [{ id: "screens", title: "실제 어드민 화면 6종" }] : []),
-    ...(galleries[slug] ? [{ id: "screens", title: "실제 화면·현장" }] : []),
+    ...(galleries[slug] ? [{ id: "screens", title: galleryTitle }] : []),
     { id: "result", title: "운영 결과" },
   ];
   return <main id="content" className={s.detail}>
@@ -71,7 +74,7 @@ export default async function Case({ params, searchParams }: Props) {
         </figure>;
       })}
     </section>}
-    {galleries[slug] && <section className={s.chapter} id="screens"><h2>실제 화면·현장</h2><div className={s.shots}>{galleries[slug].map(([file, label, width, height]) =>
+    {galleries[slug] && <section className={s.chapter} id="screens"><h2>{galleryTitle}</h2><div className={s.shots}>{galleries[slug].map(([file, label, width, height]) =>
       <figure key={file}><a href={media + file + ".webp"} target="_blank" rel="noreferrer" aria-label={label + " 원본 새 창에서 보기"}><Image src={media + file + ".webp"} alt={label} width={width} height={height}/></a><figcaption>{label} ↗</figcaption></figure>)}</div></section>}
     <section className={s.outcome} id="result"><h2>운영 결과</h2><p>{p.result}</p><small>{p.evidence}</small></section>
     <Link className={s.back} href={back}>← 프로젝트 목록으로 돌아가기</Link>
