@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { base, live, media, meta, pathFor, projects, wellnessHub, wellnessModules } from "../../data";
-import { categories, fieldQuery, icons } from "../../navigation";
+import { categories, fieldQuery } from "../../navigation";
 import s from "../../portfolio.module.css";
 
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ field?: string }> };
@@ -43,7 +43,9 @@ export default async function Case({ params, searchParams }: Props) {
   ];
   return <main id="content" className={s.detail}>
     <Link href={back} className={s.back}>← 프로젝트 목록</Link>
-    <header className={s.caseTitle}><span aria-hidden="true">{icons[slug]}</span><h1>{p.title}</h1><p>{p.subtitle}</p></header>
+    <header className={s.caseTitle}><h1>{p.title}</h1><p>{p.subtitle}</p>
+      {(galleries[slug] || slug === "wellness-admin") && <a className={s.figureJump} href="#screens">{slug === "wellness-admin" ? "어드민 화면 6종" : galleryTitle} 보기 ↓</a>}
+    </header>
     <dl className={s.props}>
       {[["분야", p.category], ["기간", p.period], ["소속·협업", p.org], ["담당 역할", p.role], ["기술", p.stack.join(" · ")]].map(([name, value]) =>
         <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
