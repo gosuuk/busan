@@ -54,19 +54,22 @@
   {
     "slug": "humanbalance-erp",
     "title": "휴먼밸런스 ERP",
-    "subtitle": "종이 PT 세션지를 월 정산으로",
+    "subtitle": "PT 월 정산과 Slack 기반 업무 AX",
     "category": "현장 운영",
     "org": "휴먼밸런스",
     "period": "2026",
-    "role": "사내 단독 개발 · 직원 PWA, 관리자 웹, DB·API, 배포·운영",
-    "summary": "트레이너가 한 번 기록한 수업을 회원 확인, 인센티브, 본부의 월 급여 검토까지 연결했습니다.",
+    "role": "사내 단독 개발 · 직원 PWA, 관리자 웹, DB·API, 배포·운영 · Slack·MCP·RAG 업무 자동화",
+    "summary": "직원 PWA와 PT 정산 ERP를 개발하고, ERP DB와 Google Drive를 AI에 연결했습니다. 직원은 회사 Slack의 알림에 답장해 조회·요약 등 후속 업무를 처리할 수 있습니다.",
     "stack": [
       "Next.js",
       "React",
       "PWA",
       "NestJS",
       "Prisma",
-      "PostgreSQL"
+      "PostgreSQL",
+      "Slack",
+      "Google Drive MCP",
+      "RAG"
     ],
     "brief": "트레이너가 종이에 적은 수업을 월말에 매니저, 인사 담당자, 재경실장, 본부장이 차례로 검증했습니다. 현업과 함께 어떤 수업을 완료로 볼지, 어느 근무시간 비율을 적용할지부터 정리했습니다.",
     "flow": [
@@ -91,7 +94,7 @@
       }
     ],
     "result": "본부의 PT 월 정산 확인 시간이 3일에서 30분으로 줄었습니다. 현업이 추산한 전체 정산 업무 간소화 폭은 약 80%입니다. 두 수치는 각각 본부 확인 시간과 전체 업무량을 측정한 값입니다.",
-    "evidence": "본부 정산 절차 도입 전후 비교 · 실무자 추산",
+    "evidence": "본부 정산 절차 도입 전후 비교 · 실무자 추산 · 제공된 사내 AI 구성도와 Slack 업무 흐름 설명",
     "links": []
   },
   {

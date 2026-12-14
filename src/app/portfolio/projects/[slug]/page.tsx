@@ -5,7 +5,7 @@ import figureData from "../../content/project-figures.json";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { base, live, media, meta, pathFor, projects, wellnessHub, wellnessModules } from "../../data";
+import { base, caseVisuals, live, media, meta, pathFor, projects, wellnessHub, wellnessModules } from "../../data";
 import { categories, fieldQuery } from "../../navigation";
 import s from "../../portfolio.module.css";
 
@@ -42,6 +42,8 @@ export default async function Case({ params, searchParams }: Props) {
   const back = base + fieldQuery(category?.id === field ? field : undefined) + "#project-" + slug;
   const outcome = outcomes[slug];
   const figures = projectFigures[slug];
+  const visual = caseVisuals[slug];
+  const isErp = slug === "humanbalance-erp";
   const review = technical[slug];
   const galleryTitle = slug === "mask-hero" ? "AWS 아키텍처 구성도" :
     slug === "sober-marathon" ? "시제품 배선도" : "실제 화면·현장";
@@ -55,6 +57,7 @@ export default async function Case({ params, searchParams }: Props) {
     ...(outcome ? [{ id: "impact", title: "성과와 설계 판단" }] : []),
     ...(review ? [{ id: "technical", title: "기술 선택과 검증" }] : []),
     ...(figures ? [{ id: "evidence", title: figureTitle }] : []),
+    { id: isErp ? "ax" : "case-story", title: isErp ? "Slack 기반 업무 AX" : "문제 해결과 이미지" },
     { id: "context", title: "문제와 업무 흐름" },
     ...p.sections.map((x, i) => ({ id: "decision-" + (i + 1), title: x.title })),
     ...(slug === "wellness-admin" ? [{ id: "screens", title: "실제 어드민 화면 6종" }] : []),
@@ -75,6 +78,7 @@ export default async function Case({ params, searchParams }: Props) {
         {outcome && <a href="#impact">성과 보기</a>}
         {review && <a href="#technical">기술 선택과 검증</a>}
         {figureJump && <a href={"#" + figureJump.id}>{figureJump.title}</a>}
+        <a href={isErp ? "#ax" : "#case-story"}>{isErp ? "Slack 업무 AX" : "문제 해결과 이미지"}</a>
         {p.links.map(l => <a key={l.url} href={l.url} target="_blank" rel="noreferrer">{l.label} ↗</a>)}
       </nav>
     </header>
@@ -100,6 +104,38 @@ export default async function Case({ params, searchParams }: Props) {
         <div><dt>확인한 범위</dt><dd>{review.checks}</dd></div>
       </dl>
     </section>}
+    <section id={isErp ? "ax" : "case-story"} className={s.chapter}>
+      <h2>{isErp ? "회사 Slack에서 이어지는 AI 업무 처리" : "문제 해결과 이미지"}</h2>
+      <dl className={s.caseStory}>
+        <div><dt>어려웠던 점</dt><dd>{visual.problem}</dd></div>
+        <div><dt>해결 방식</dt><dd>{visual.solution}</dd></div>
+        <div><dt>확인한 내용</dt><dd>{visual.check}</dd></div>
+      </dl>
+      {isErp && <div className={s.slackExample}>
+        <h3>Slack 대화 예시</h3>
+        <dl>
+          <div><dt>알림</dt><dd>월 정산 검토 기간입니다.</dd></div>
+          <div><dt>직원 답장</dt><dd>이번 달 미확인 PT 세션을 지점별로 정리하고 정산 기준도 알려줘.</dd></div>
+          <div><dt>AI 처리</dt><dd>ERP DB에서 미확인 세션을 조회하고 Google Drive의 관련 정산 문서를 찾아, 기준과 요약을 같은 Slack 대화로 보냅니다.</dd></div>
+        </dl>
+      </div>}
+      <figure className={s.flowImage}>
+        <a href={media + visual.diagram.file} target="_blank" rel="noreferrer" aria-label={visual.title + " 확대 (새 창)"}>
+          <Image src={media + visual.diagram.file} alt={visual.steps.join(" → ")} width={visual.diagram.width} height={visual.diagram.height} sizes="(max-width: 760px) 90vw, 830px" />
+        </a>
+        <figcaption>{visual.title} · 업무 흐름도</figcaption>
+      </figure>
+      {visual.images.length > 0 && <div className={s.evidenceGrid} data-single={visual.images.length === 1}>
+        {visual.images.map(item => <figure key={item.file}>
+          <a href={media + item.file} target="_blank" rel="noreferrer" aria-label={item.title + " 확대 (새 창)"}>
+            <Image src={media + item.file} alt={item.title} width={item.width} height={item.height} sizes="(max-width: 650px) 90vw, 720px" />
+          </a>
+          <figcaption><h3>{item.title}</h3><p>{item.caption}</p>
+            {item.url ? <small><a className={s.visualCredit} href={item.url} target="_blank" rel="noreferrer">{item.credit}</a></small> : <small>{item.credit}</small>}
+          </figcaption>
+        </figure>)}
+      </div>}
+    </section>
     {figures && <section className={s.chapter} id="evidence">
       <h2>{figureTitle}</h2>
       <div className={s.evidenceGrid} data-single={figures.length === 1}>

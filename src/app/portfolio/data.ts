@@ -4,7 +4,20 @@ import platforms from "./content/platforms.json";
 import more from "./content/more.json";
 export { default as profile } from "./content/profile.json";
 
+import caseVisualData from "./content/case-visuals.json";
 import wellness from "./content/wellness.json";
+
+type VisualAsset = { file: string; width: number; height: number; };
+type CaseVisual = {
+  title: string;
+  problem: string;
+  solution: string;
+  check: string;
+  steps: string[];
+  diagram: VisualAsset;
+  images: (VisualAsset & { title: string; caption: string; credit: string; url: string | null })[];
+};
+export const caseVisuals: Readonly<Record<string, CaseVisual>> = caseVisualData;
 
 export const projects = [wellness[0], ...field, ...platforms, ...more, wellness[1]];
 export const wellnessHub = "wellness-dive";

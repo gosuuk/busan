@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Archive from "./archive";
 import hiring from "./content/hiring.json";
-import { live, media, meta, pathFor, pdf, profile, projects, resume } from "./data";
+import { caseVisuals, live, media, meta, pathFor, pdf, profile, projects, resume } from "./data";
 import s from "./portfolio.module.css";
 
 export const metadata = meta("박성욱 | 풀스택 개발자 포트폴리오", hiring.intro, live);
@@ -39,11 +39,14 @@ export default async function Portfolio({ searchParams }: { searchParams: Promis
         {hiring.featured.map(entry => {
           const project = projects.find(p => p.slug === entry.slug);
           if (!project) return null;
+          const fallback = caseVisuals[entry.slug].diagram;
+          const picture = entry.image && entry.width && entry.height ?
+            { file: entry.image, width: entry.width, height: entry.height } : fallback;
           return <article key={entry.slug} className={s.editorialCard} data-project={entry.slug}>
             <Link href={pathFor(entry.slug)} className={s.featureLink}>
-              {entry.image && entry.width && entry.height && <div className={s.featurePicture}>
-                <Image src={media + entry.image} alt="" width={entry.width} height={entry.height} sizes="(max-width: 650px) 90vw, 40vw" />
-              </div>}
+              <div className={s.featurePicture}>
+                <Image src={media + picture.file} alt="" width={picture.width} height={picture.height} sizes="(max-width: 650px) 90vw, 40vw" />
+              </div>
               <div className={s.featureText}>
                 <small>{entry.label}</small>
                 <h3>{project.title}</h3>
